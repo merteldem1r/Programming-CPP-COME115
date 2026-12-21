@@ -20,21 +20,26 @@
 
 int main(void)
 {
-    int a = 10;
-    int *ptrA = &a;
-    printf("address of A: %p\n", ptrA);
-    printf("value of A: %d\n", *ptrA);
+    int a, b;
+    printf("Enter the first number: ");
+    scanf("%d", &a);
+    printf("Enter the second number: ");
+    scanf("%d", &b);
 
-    *ptrA += 10;
-    printf("value of A: %d\n", *ptrA);
+    int *ptr = &a;
+    printf("Address ptr holds: %p\n", (void *)ptr);
+    printf("Value ptr points to: %d\n", *ptr);
 
-    int b = 15;
-    int *ptrB = &b;
-    printf("address of B: %p\n", ptrB);
-    printf("value of B: %d\n", *ptrB);
+    *ptr += 10; // changes a
 
-    *ptrB -= 5;
-    printf("value of B: %d\n", *ptrB);
+    ptr = &b; // the same pointer now points to b
+    printf("New address ptr holds: %p\n", (void *)ptr);
+    printf("New value ptr points to: %d\n", *ptr);
+
+    *ptr -= 5; // changes b
+
+    printf("Final a: %d\n", a);
+    printf("Final b: %d\n", b);
 
     return 0;
 }

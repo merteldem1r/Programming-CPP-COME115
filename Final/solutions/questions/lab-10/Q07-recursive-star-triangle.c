@@ -14,22 +14,37 @@
 
 #include <stdio.h>
 
+void printStars(int k);
 void printTriangle(int n);
 
 int main(void)
 {
-    const int num = 5;
+    int num;
+    printf("Number of rows: ");
+    scanf("%d", &num);
+
     printTriangle(num);
 
     return 0;
 }
 
+// prints k stars on one line (recursive instead of a loop)
+void printStars(int k)
+{
+    if (k <= 0)
+        return;
+
+    printf("*");
+    printStars(k - 1);
+}
+
+// prints rows 1..n-1 first, then row n
 void printTriangle(int n)
 {
-    for (int i = 1; i <= n; ++i) {
-        for (int j = 1; j <= i; ++j) {
-            printf("*");
-        }
-        printf("\n");
-    }
+    if (n <= 0)
+        return;
+
+    printTriangle(n - 1);
+    printStars(n);
+    printf("\n");
 }

@@ -23,7 +23,10 @@ void swap(int *a, int *b)
 
 int main(void)
 {
-    int a = 10, b = 5;
+    int a, b;
+    printf("Enter two numbers: ");
+    scanf("%d %d", &a, &b);
+
     printf("Before swap a: %d, b: %d\n", a, b);
     swap(&a, &b);
     printf("After swap a: %d, b: %d\n", a, b);

@@ -15,8 +15,17 @@ int fibonacci(int n);
 
 int main(void)
 {
-    const int num = 6;
-    printf("%dth fiboacci: %d\n", num, fibonacci(num));
+    int num;
+    printf("Enter n: ");
+    scanf("%d", &num);
+
+    if (num < 0)
+    {
+        printf("n can not be negative\n");
+        return 0;
+    }
+
+    printf("Fibonacci(%d) = %d\n", num, fibonacci(num));
 
     return 0;
 }

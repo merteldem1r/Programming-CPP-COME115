@@ -18,8 +18,20 @@ int reverseNumber(int n, int rev);
 
 int main(void)
 {
-    const int num = 121;
-    printf("is palindrome: %d\n", num == reverseNumber(num, 0));
+    int num;
+    printf("Enter a number: ");
+    scanf("%d", &num);
+
+    if (num < 0)
+    {
+        printf("Number can not be negative\n");
+        return 0;
+    }
+
+    if (num == reverseNumber(num, 0))
+        printf("%d is a palindrome\n", num);
+    else
+        printf("%d is not a palindrome\n", num);
 
     return 0;
 }

@@ -17,7 +17,10 @@
  * Passing an address:  increaseValueP(&x);
  *
  * Why are the results different?
- *
+ *   increaseValue gets a copy of the value (call by value): it changes
+ *   only its own local copy, so num in main stays the same.
+ *   increaseValueP gets the address of num (call by reference): *num
+ *   writes directly into the variable in main, so it really changes.
  */
 
 #include <stdio.h>
@@ -27,24 +30,29 @@ void increaseValueP(int *num);
 
 int main(void)
 {
-    int num = 10;
-    printf("Num: %d\n", num);
+    int num;
+    printf("Enter a number: ");
+    scanf("%d", &num);
+
+    printf("Start value: %d\n", num);
 
     increaseValue(num);
-    printf("Num: %d\n", num);
+    printf("After increaseValue : %d\n", num);
 
     increaseValueP(&num);
-    printf("Num: %d\n", num);
+    printf("After increaseValueP: %d\n", num);
 
     return 0;
 }
 
+// gets a COPY of num, so the change is lost when the function ends
 void increaseValue(int num)
 {
-    ++num;
+    num += 10;
 }
 
+// gets the ADDRESS of num, so it changes the variable in main
 void increaseValueP(int *num)
 {
-    ++(*num);
+    *num += 10;
 }
