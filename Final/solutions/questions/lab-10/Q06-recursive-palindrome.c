@@ -18,10 +18,19 @@ int reverseNumber(int n, int rev);
 
 int main(void)
 {
+    const int num = 121;
+    printf("is palindrome: %d\n", num == reverseNumber(num, 0));
 
     return 0;
 }
 
 int reverseNumber(int n, int rev)
 {
+    if (n == 0)
+    {
+        return rev;
+    }
+
+    const int newRev = (rev * 10) + n % 10;
+    return reverseNumber(n / 10, newRev);
 }

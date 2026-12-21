@@ -3,7 +3,6 @@
  * Topic: recursion with two recursive calls
  *
  * Read n and print the n-th Fibonacci number recursively.
- * Rule: F(n) = F(n-1) + F(n-2), with F(0) = 0 and F(1) = 1.
  * Warn on negative input.
  *
  * Sequence: 0 1 1 2 3 5 8 13 ...
@@ -16,10 +15,18 @@ int fibonacci(int n);
 
 int main(void)
 {
+    const int num = 6;
+    printf("%dth fiboacci: %d\n", num, fibonacci(num));
 
     return 0;
 }
 
 int fibonacci(int n)
 {
+    if (n == 0)
+        return 0;
+    if (n == 1)
+        return 1;
+
+    return fibonacci(n - 2) + fibonacci(n - 1);
 }

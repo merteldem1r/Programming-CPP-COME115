@@ -20,6 +20,21 @@
 
 int main(void)
 {
+    int a = 10;
+    int *ptrA = &a;
+    printf("address of A: %p\n", ptrA);
+    printf("value of A: %d\n", *ptrA);
+
+    *ptrA += 10;
+    printf("value of A: %d\n", *ptrA);
+
+    int b = 15;
+    int *ptrB = &b;
+    printf("address of B: %p\n", ptrB);
+    printf("value of B: %d\n", *ptrB);
+
+    *ptrB -= 5;
+    printf("value of B: %d\n", *ptrB);
 
     return 0;
 }

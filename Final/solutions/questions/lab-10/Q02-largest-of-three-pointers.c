@@ -9,8 +9,20 @@
 
 #include <stdio.h>
 
+int largest(const int *n1, const int *n2, const int *n3)
+{
+    if (*n1 > *n2 && *n1 > *n3)
+        return *n1;
+    else if (*n2 > *n1 && *n2 > *n3)
+        return *n2;
+    else
+        return *n3;
+}
+
 int main(void)
 {
+    const int a = 1, b = 5, c = 5;
+    printf("Largest: %d\n", largest(&a, &b, &c));
 
     return 0;
 }

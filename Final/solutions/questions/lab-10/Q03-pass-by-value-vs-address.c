@@ -27,14 +27,24 @@ void increaseValueP(int *num);
 
 int main(void)
 {
+    int num = 10;
+    printf("Num: %d\n", num);
+
+    increaseValue(num);
+    printf("Num: %d\n", num);
+
+    increaseValueP(&num);
+    printf("Num: %d\n", num);
 
     return 0;
 }
 
 void increaseValue(int num)
 {
+    ++num;
 }
 
 void increaseValueP(int *num)
 {
+    ++(*num);
 }
