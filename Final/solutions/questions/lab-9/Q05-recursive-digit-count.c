@@ -13,17 +13,26 @@ int digitCount(int n);
 
 int main(void)
 {
-    const int n = 472;
-    printf("%d", digitCount(n));
+    int n;
+    printf("Enter a positive number: ");
+    scanf("%d", &n);
+
+    if (n <= 0)
+    {
+        printf("Number must be positive\n");
+        return 0;
+    }
+
+    printf("Digit count: %d\n", digitCount(n));
 
     return 0;
 }
 
 int digitCount(int n)
 {
-    if (n <= 0)
+    if (n < 10) // single digit (also makes 0 count as 1 digit)
     {
-        return 0;
+        return 1;
     }
 
     return 1 + digitCount(n / 10);

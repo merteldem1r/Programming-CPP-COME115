@@ -18,6 +18,13 @@ int main(void)
     int num;
     printf("Please enter a number for divisors: ");
     scanf("%d", &num);
+
+    if (num <= 0)
+    {
+        printf("Number must be positive\n");
+        return 0;
+    }
+
     printDivisors(num);
 
     return 0;
@@ -25,6 +32,7 @@ int main(void)
 
 void printDivisors(int num)
 {
+    printf("Divisors: ");
     for (int i = 1; i <= num; ++i)
     {
         if (num % i == 0)
@@ -32,4 +40,5 @@ void printDivisors(int num)
             printf("%d ", i);
         }
     }
+    printf("\n");
 }

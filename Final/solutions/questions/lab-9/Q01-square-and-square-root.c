@@ -24,15 +24,21 @@ int main(void)
     printf("Enter the num between -1000 and 1000: ");
     scanf("%d", &num);
 
-    printf("\nSquare of a num: %d", square(num));
-
-    if (num < 0)
+    if (num < -1000 || num > 1000)
     {
-        printf("Number can not be negative for the square root");
+        printf("Number must be between -1000 and 1000\n");
         return 0;
     }
 
-    printf("\nSquare root of a num: %lf", squareRoot(num));
+    printf("Square of a num: %d\n", square(num));
+
+    if (num < 0)
+    {
+        printf("Number can not be negative for the square root\n");
+        return 0;
+    }
+
+    printf("Square root of a num: %.2f\n", squareRoot(num));
 
     return 0;
 }

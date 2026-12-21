@@ -17,7 +17,17 @@ int gcd(int a, int b);
 
 int main(void)
 {
-    printf("%d", gcd(48, 18));
+    int a, b;
+    printf("Enter two positive numbers: ");
+    scanf("%d %d", &a, &b);
+
+    if (a <= 0 || b <= 0)
+    {
+        printf("Both numbers must be positive\n");
+        return 0;
+    }
+
+    printf("GCD(%d, %d) = %d\n", a, b, gcd(a, b));
 
     return 0;
 }

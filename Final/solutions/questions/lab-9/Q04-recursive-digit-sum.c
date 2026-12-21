@@ -15,8 +15,17 @@ int digitSum(int n);
 
 int main(void)
 {
-    const int n = 472;
-    printf("%d", digitSum(n));
+    int n;
+    printf("Enter a non-negative number: ");
+    scanf("%d", &n);
+
+    if (n < 0)
+    {
+        printf("Number can not be negative\n");
+        return 0;
+    }
+
+    printf("Digit sum: %d\n", digitSum(n));
 
     return 0;
 }
