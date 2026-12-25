@@ -16,10 +16,15 @@ void circleArea(float *radius, float *area);
 
 int main(void)
 {
+    float radius = 5;
+    float area = 0;
+    circleArea(&radius, &area);
+    printf("circle area: %d", area);
 
     return 0;
 }
 
 void circleArea(float *radius, float *area)
 {
+    *area = PI * (*radius) * (*radius);
 }

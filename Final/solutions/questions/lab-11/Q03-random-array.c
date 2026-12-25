@@ -23,14 +23,29 @@ void printArray(int arr[]);
 
 int main(void)
 {
+    int arr[10];
+    srand(time(NULL));
+
+    fillArray(arr);
+    printArray(arr);
 
     return 0;
 }
 
 void fillArray(int arr[])
 {
+    for (int i = 0; i < SIZE; ++i)
+    {
+        *(arr + i) = rand() % 10;
+    }
 }
 
 void printArray(int arr[])
 {
+    printf("[ ");
+    for (int i = 0; i < SIZE; ++i)
+    {
+        printf("%d ", *(arr + i));
+    }
+    printf("]\n");
 }

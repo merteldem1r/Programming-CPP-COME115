@@ -20,14 +20,30 @@ void printArray(int arr[]);
 
 int main(void)
 {
+    int arr[SIZE] = {1, 2, 3, 4, 5};
+    int *arrPtr = arr;
+
+    printArray(arr);
+    doubleArray(arrPtr);
+    printArray(arr);
 
     return 0;
 }
 
 void doubleArray(int *nums)
 {
+    for (int i = 0; i < SIZE; ++i)
+    {
+        *(nums + i) = 2 * (*(nums + i));
+    }
 }
 
 void printArray(int arr[])
 {
+    printf("[ ");
+    for (int i = 0; i < SIZE; ++i)
+    {
+        printf("%d ", *(arr + i));
+    }
+    printf("]\n");
 }

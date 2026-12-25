@@ -17,18 +17,47 @@ int multiplyArray(int arr[]);
 
 int main(void)
 {
+    int arr[10];
+    readArray(arr);
+
+    printf("Sum: %d\n", sumArray(arr));
+    printf("Sum: %d\n", multiplyArray(arr));
 
     return 0;
 }
 
 void readArray(int arr[])
 {
+    int inp;
+
+    for (int i = 0; i < SIZE; ++i)
+    {
+        printf("Enter num %d: ", i);
+        scanf("%d", &inp);
+        arr[i] = inp;
+    }
 }
 
 int sumArray(int arr[])
 {
+    int sum = 0;
+
+    for (int i = 0; i < SIZE; ++i)
+    {
+        sum += arr[i];
+    }
+
+    return sum;
 }
 
 int multiplyArray(int arr[])
 {
+    int mul = 1;
+
+    for (int i = 0; i < SIZE; ++i)
+    {
+        mul *= arr[i];
+    }
+
+    return mul;
 }

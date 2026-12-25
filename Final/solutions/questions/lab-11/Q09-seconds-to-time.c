@@ -15,10 +15,18 @@ void convertTime(int totalSeconds, int *hours, int *minutes, int *seconds);
 
 int main(void)
 {
+    const int time = 1000;
+    int hours = 0, minutes = 0, seconds = 0;
+
+    convertTime(time, &hours, &minutes, &seconds);
+    printf("Trip time: %d hours %d minutes %d seconds\n", hours, minutes, seconds);
 
     return 0;
 }
 
 void convertTime(int totalSeconds, int *hours, int *minutes, int *seconds)
 {
-}
+    *hours = totalSeconds / 3600;
+    *minutes = totalSeconds / 60;
+    *seconds = totalSeconds % 60; 
+}  

@@ -14,6 +14,15 @@
 
 int main(void)
 {
+    int target = 1000;
+    int *targetPtr = &target;
+
+    int sales = 350;
+
+    printf("Target address: %p\n", targetPtr);
+    printf("Target before: %d\n", *targetPtr);
+    *targetPtr -= sales;
+    printf("Target after: %d\n", *targetPtr);
 
     return 0;
 }

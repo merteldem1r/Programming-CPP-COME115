@@ -16,14 +16,34 @@ void reverseArray(int arr[]);
 
 int main(void)
 {
+    int arr[SIZE] = {1, 2, 3, 4, 5};
+
+    printArray(arr);
+    reverseArray(arr);
+    printArray(arr);
 
     return 0;
 }
 
 void printArray(int arr[])
 {
+    printf("[ ");
+    for (int i = 0; i < SIZE; ++i)
+    {
+        printf("%d ", *(arr + i));
+    }
+    printf("]\n");
 }
 
 void reverseArray(int arr[])
 {
+    int l = 0, r = SIZE - 1;
+    int tempL = 0;
+
+    while (l < r)
+    {
+        tempL = arr[l];
+        arr[l++] = arr[r];
+        arr[r--] = tempL;
+    }
 }

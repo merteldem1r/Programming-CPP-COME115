@@ -14,10 +14,14 @@ void squareByRef(int *n);
 
 int main(void)
 {
+    int num = 10;
+    squareByRef(&num);
+    printf("num: %d", num);
 
     return 0;
 }
 
 void squareByRef(int *n)
 {
+    *n *= *n;
 }
