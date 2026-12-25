@@ -23,7 +23,7 @@ void printArray(int arr[]);
 
 int main(void)
 {
-    int arr[10];
+    int arr[SIZE];
     srand(time(NULL));
 
     fillArray(arr);

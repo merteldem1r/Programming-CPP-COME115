@@ -15,7 +15,10 @@ void convertTime(int totalSeconds, int *hours, int *minutes, int *seconds);
 
 int main(void)
 {
-    const int time = 1000;
+    int time;
+    printf("How many seconds did the trip take? ");
+    scanf("%d", &time);
+
     int hours = 0, minutes = 0, seconds = 0;
 
     convertTime(time, &hours, &minutes, &seconds);
@@ -27,6 +30,7 @@ int main(void)
 void convertTime(int totalSeconds, int *hours, int *minutes, int *seconds)
 {
     *hours = totalSeconds / 3600;
+    totalSeconds %= 3600; // remove the full hours first
     *minutes = totalSeconds / 60;
-    *seconds = totalSeconds % 60; 
-}  
+    *seconds = totalSeconds % 60;
+}

@@ -18,14 +18,31 @@ double average(double arr[], int size);
 
 int main(void)
 {
+    double arr[SIZE];
+
+    readArray(arr, SIZE);
+    printf("Average: %.2f\n", average(arr, SIZE));
 
     return 0;
 }
 
 void readArray(double arr[], int size)
 {
+    for (int i = 0; i < size; ++i)
+    {
+        printf("Enter number %d: ", i + 1);
+        scanf("%lf", &arr[i]);
+    }
 }
 
 double average(double arr[], int size)
 {
+    double sum = 0;
+
+    for (int i = 0; i < size; ++i)
+    {
+        sum += arr[i];
+    }
+
+    return sum / size; // sum is double, so this is NOT integer division
 }

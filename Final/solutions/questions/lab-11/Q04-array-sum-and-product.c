@@ -17,24 +17,21 @@ int multiplyArray(int arr[]);
 
 int main(void)
 {
-    int arr[10];
+    int arr[SIZE];
     readArray(arr);
 
     printf("Sum: %d\n", sumArray(arr));
-    printf("Sum: %d\n", multiplyArray(arr));
+    printf("Product: %d\n", multiplyArray(arr));
 
     return 0;
 }
 
 void readArray(int arr[])
 {
-    int inp;
-
     for (int i = 0; i < SIZE; ++i)
     {
-        printf("Enter num %d: ", i);
-        scanf("%d", &inp);
-        arr[i] = inp;
+        printf("Enter num %d: ", i + 1);
+        scanf("%d", &arr[i]);
     }
 }
 

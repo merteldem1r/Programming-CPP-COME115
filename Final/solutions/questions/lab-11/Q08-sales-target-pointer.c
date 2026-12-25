@@ -17,12 +17,17 @@ int main(void)
     int target = 1000;
     int *targetPtr = &target;
 
-    int sales = 350;
+    int sales;
 
-    printf("Target address: %p\n", targetPtr);
+    printf("Target address: %p\n", (void *)targetPtr);
     printf("Target before: %d\n", *targetPtr);
+
+    printf("Enter today's sales: ");
+    scanf("%d", &sales);
+
     *targetPtr -= sales;
-    printf("Target after: %d\n", *targetPtr);
+    printf("Remaining target: %d\n", *targetPtr);
+    printf("Target address: %p\n", (void *)targetPtr);
 
     return 0;
 }

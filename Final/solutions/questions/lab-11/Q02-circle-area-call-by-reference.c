@@ -19,7 +19,7 @@ int main(void)
     float radius = 5;
     float area = 0;
     circleArea(&radius, &area);
-    printf("circle area: %d", area);
+    printf("circle area: %.2f\n", area);
 
     return 0;
 }

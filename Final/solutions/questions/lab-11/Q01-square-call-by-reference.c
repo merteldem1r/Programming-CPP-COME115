@@ -16,7 +16,7 @@ int main(void)
 {
     int num = 10;
     squareByRef(&num);
-    printf("num: %d", num);
+    printf("num: %d\n", num);
 
     return 0;
 }

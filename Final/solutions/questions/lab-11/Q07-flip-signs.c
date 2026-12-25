@@ -18,7 +18,7 @@ void printArray(int arr[]);
 
 int main(void)
 {
-    int arr[] = {1, 2, 3, 4, 5};
+    int arr[SIZE] = {10, -20, 30, -40, 50};
 
     printArray(arr);
     flipSigns(arr, SIZE);

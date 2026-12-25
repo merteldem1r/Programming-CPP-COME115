@@ -18,18 +18,41 @@ void printCubes(int arr[], int size);
 
 int main(void)
 {
+    int arr[SIZE] = {1, 2, 3, 4, 5};
+
+    printf("Elements: ");
+    printArray(arr, SIZE);
+    printf("Squares:  ");
+    printSquares(arr, SIZE);
+    printf("Cubes:    ");
+    printCubes(arr, SIZE);
 
     return 0;
 }
 
 void printArray(int arr[], int size)
 {
+    for (int i = 0; i < size; ++i)
+    {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
 }
 
 void printSquares(int arr[], int size)
 {
+    for (int i = 0; i < size; ++i)
+    {
+        printf("%d ", arr[i] * arr[i]);
+    }
+    printf("\n");
 }
 
 void printCubes(int arr[], int size)
 {
+    for (int i = 0; i < size; ++i)
+    {
+        printf("%d ", arr[i] * arr[i] * arr[i]);
+    }
+    printf("\n");
 }
